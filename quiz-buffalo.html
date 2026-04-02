@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกิดใหม่เป็นควาย 🐃</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&family=Mitr:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mud: #3b2a1a;
+    --soil: #7a5c3a;
+    --grass: #5a7a2e;
+    --grass-light: #8ab84a;
+    --sky: #c9e8f5;
+    --cream: #f5edd6;
+    --gold: #d4a017;
+    --horn: #c8a96e;
+    --dark: #1a1008;
+    --text: #2c1a08;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #e8dfc8;
+    background-image:
+      radial-gradient(ellipse at 20% 80%, #c2b48a 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, #d4c9a0 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a09070' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 680px;
+    width: 100%;
+  }
+
+  /* INTRO SCREEN */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .intro-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    border: 3px solid var(--soil);
+    box-shadow: 8px 8px 0 var(--mud), 0 0 0 1px var(--mud);
+    animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .buffalo-emoji {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 12px;
+    animation: headbob 2s ease-in-out infinite;
+  }
+
+  @keyframes headbob {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .intro-card h1 {
+    font-family: 'Mitr', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--mud);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .intro-card .subtitle {
+    font-size: 1rem;
+    color: var(--soil);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: var(--grass);
+    border-radius: 4px;
+    margin: 20px auto;
+  }
+
+  .intro-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5a3e20;
+    margin-bottom: 32px;
+  }
+
+  .btn-start {
+    background: var(--mud);
+    color: var(--cream);
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0 var(--dark);
+    position: relative;
+    top: 0;
+  }
+  .btn-start:hover {
+    top: -2px;
+    box-shadow: 6px 6px 0 var(--dark);
+    background: #5a3e22;
+  }
+  .btn-start:active {
+    top: 2px;
+    box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  /* QUIZ SCREEN */
+  .quiz-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 40px;
+    border: 3px solid var(--soil);
+    box-shadow: 8px 8px 0 var(--mud), 0 0 0 1px var(--mud);
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: #ddd0b0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--soil);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--grass), var(--grass-light));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.85rem;
+    color: var(--soil);
+    white-space: nowrap;
+  }
+
+  .question-num {
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.8rem;
+    color: var(--grass);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--mud);
+    line-height: 1.4;
+    margin-bottom: 28px;
+    min-height: 80px;
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    background: white;
+    border: 2.5px solid #c8b890;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover {
+    background: #f0e8c8;
+    border-color: var(--soil);
+    transform: translateX(4px);
+  }
+
+  .option-btn.selected {
+    background: var(--mud);
+    color: var(--cream);
+    border-color: var(--mud);
+    transform: translateX(4px);
+  }
+
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e8dfc8;
+    border: 2px solid #c8b890;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: var(--soil);
+    transition: all 0.15s;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  .btn-next {
+    margin-top: 24px;
+    width: 100%;
+    background: var(--grass);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #3d5a18;
+    position: relative;
+    top: 0;
+    display: none;
+  }
+
+  .btn-next.visible { display: block; }
+
+  .btn-next:hover {
+    background: #6a8e36;
+    top: -2px;
+    box-shadow: 0 6px 0 #3d5a18;
+  }
+  .btn-next:active {
+    top: 2px;
+    box-shadow: 0 2px 0 #3d5a18;
+  }
+
+  /* RESULT SCREEN */
+  .result-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    border: 3px solid var(--soil);
+    box-shadow: 8px 8px 0 var(--mud), 0 0 0 1px var(--mud);
+    animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .result-label {
+    display: inline-block;
+    background: var(--grass);
+    color: white;
+    font-family: 'Mitr', sans-serif;
+    font-size: 0.8rem;
+    padding: 4px 16px;
+    border-radius: 50px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .result-buffalo {
+    font-size: 100px;
+    display: block;
+    margin: 8px 0;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .result-title {
+    font-family: 'Mitr', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--mud);
+    margin-bottom: 6px;
+  }
+
+  .result-subtitle {
+    font-size: 0.95rem;
+    color: var(--soil);
+    margin-bottom: 20px;
+  }
+
+  .result-desc {
+    background: white;
+    border: 2px solid #ddd0b0;
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #4a3010;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+
+  .traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .trait-tag {
+    background: #f0e8c8;
+    border: 1.5px solid #c8b890;
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    color: var(--mud);
+    font-weight: 600;
+  }
+
+  .btn-retry {
+    background: var(--mud);
+    color: var(--cream);
+    border: none;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-family: 'Mitr', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0 var(--dark);
+    position: relative; top: 0;
+  }
+  .btn-retry:hover {
+    top: -2px;
+    box-shadow: 6px 6px 0 var(--dark);
+  }
+
+  .note {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #9a8060;
+  }
+
+  /* fade transition */
+  .fade-out { animation: fadeOut 0.25s ease forwards; }
+  .fade-in { animation: fadeIn 0.25s ease forwards; }
+  @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="screen active" id="intro">
+    <div class="intro-card">
+      <span class="buffalo-emoji">🐃</span>
+      <h1>เกิดใหม่เป็นควาย</h1>
+      <p class="subtitle">Reborn as a Buffalo</p>
+      <div class="divider"></div>
+      <p class="intro-desc">
+        แบบทดสอบบุคลิกภาพสั้น ๆ ที่จะพาคุณค้นหาว่า<br>
+        ถ้าได้เกิดใหม่ คุณจะเป็น <strong>ควายแบบไหน</strong>?<br><br>
+        ตอบตามสัญชาตญาณ ไม่ต้องคิดมาก<br>
+        แล้วดูว่าชีวิตในทุ่งนาของคุณจะเป็นแบบไหน 🌾
+      </p>
+      <button class="btn-start" onclick="startQuiz()">เริ่มทดสอบ →</button>
+      <p class="note">หมายเหตุ: quiz เล่นขำ ๆ ไม่ต้องจริงจัง 🐄</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="quiz">
+    <div class="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">1 / 7</div>
+      </div>
+      <div class="question-num" id="questionNum">ข้อที่ 1</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="result">
+    <div class="result-card">
+      <div class="result-label">คุณคือ...</div>
+      <span class="result-buffalo" id="resultEmoji"></span>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-subtitle" id="resultSubtitle"></div>
+      <div class="result-desc" id="resultDesc"></div>
+      <div class="traits" id="resultTraits"></div>
+      <button class="btn-retry" onclick="retryQuiz()">🔄 ลองใหม่อีกครั้ง</button>
+      <p class="note">quiz เล่นขำ ๆ ไม่ต้องจริงจัง 🌾</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    text: "วันหยุดในฝัน คุณอยากทำอะไร?",
+    options: [
+      { text: "นอนกลิ้งในโคลน ไม่สนโลก", type: "mud" },
+      { text: "วิ่งออกไปเรื่อย ๆ ไม่มีจุดหมาย", type: "yolo" },
+      { text: "นั่งล้อมวงกินหญ้ากับเพื่อน", type: "herd" },
+      { text: "ยืนอยู่คนเดียวมุมทุ่ง ไม่มีใครรู้จัก", type: "rare" },
+      { text: "กินหญ้าแบบไม่หยุด ไม่สนใครทั้งนั้น", type: "grass" },
+      { text: "ออกไปประท้วงนายควาญ", type: "red" },
+      { text: "ร้อง มมมมมม ดัง ๆ ไม่มีเหตุผล", type: "loud" },
+    ]
+  },
+  {
+    text: "เพื่อนโทรมาหา แต่คุณกำลังนอน คุณจะ...",
+    options: [
+      { text: "ไม่รับ แล้วก็ลืมโทรกลับ", type: "mud" },
+      { text: "รับแต่พูดแบบหายใจแรง", type: "yolo" },
+      { text: "รับทันที แล้วคุยไปเรื่อย ๆ จนหลับอีกรอบ", type: "herd" },
+      { text: "ดูสายแล้วเก็บโทรศัพท์ไว้ก่อน", type: "rare" },
+      { text: "รับแล้วถามว่า 'มีหญ้าไหม'", type: "grass" },
+      { text: "รับแล้วบ่นให้ฟังยาว 20 นาที", type: "red" },
+      { text: "กดรับแล้วร้อง มมมมมมมม", type: "loud" },
+    ]
+  },
+  {
+    text: "คุณกินอาหารแบบไหน?",
+    options: [
+      { text: "กินอะไรก็ได้ ขอให้นอนต่อได้", type: "mud" },
+      { text: "กินเร็ว กินเยอะ ไม่รอ", type: "yolo" },
+      { text: "กินพร้อมกับทุกคนในฝูงเสมอ", type: "herd" },
+      { text: "กินคนเดียว เงียบ ๆ", type: "rare" },
+      { text: "กินหญ้า กินหญ้า และก็กินหญ้า", type: "grass" },
+      { text: "กินแล้วบ่นว่าหญ้ารุ่นนี้ไม่เหมือนเดิม", type: "red" },
+      { text: "กินไปร้องไป มมมมมม", type: "loud" },
+    ]
+  },
+  {
+    text: "เวลาเจอปัญหา คุณทำยังไง?",
+    options: [
+      { text: "นอนก่อน ค่อยคิดทีหลัง (แล้วก็ลืม)", type: "mud" },
+      { text: "พุ่งเข้าใส่ปัญหาเลย", type: "yolo" },
+      { text: "ปรึกษาเพื่อนทุกคนในฝูง", type: "herd" },
+      { text: "ยืนคิดคนเดียวเงียบ ๆ นาน 3 ชั่วโมง", type: "rare" },
+      { text: "ไม่สน กินหญ้าต่อ", type: "grass" },
+      { text: "โกรธก่อน แล้วค่อยหาทางแก้", type: "red" },
+      { text: "ร้องมมมมให้ดังที่สุดเท่าที่ทำได้", type: "loud" },
+    ]
+  },
+  {
+    text: "คุณอธิบายตัวเองในหนึ่งประโยคว่า...",
+    options: [
+      { text: "ฉันแค่ต้องการนอนในโคลนสบาย ๆ", type: "mud" },
+      { text: "ฉันไม่รู้ว่าจะไปไหน แต่ฉันไปแน่ ๆ", type: "yolo" },
+      { text: "ฉันไม่โอเคถ้าต้องอยู่คนเดียว", type: "herd" },
+      { text: "ฉันมีอยู่ แต่คุณอาจไม่เคยสังเกต", type: "rare" },
+      { text: "มีหญ้าไหม", type: "grass" },
+      { text: "ระบบมันไม่แฟร์กับควายอย่างพวกเรา!", type: "red" },
+      { text: "มมมมมมมมมมมมมมมมมม", type: "loud" },
+    ]
+  },
+  {
+    text: "คุณอยู่ในงานปาร์ตี้ที่ไม่รู้จักใคร คุณจะ...",
+    options: [
+      { text: "หาพื้นที่นอนตรงมุมห้อง", type: "mud" },
+      { text: "เดินวนไปเรื่อย ๆ ชนคนแล้วขอโทษ", type: "yolo" },
+      { text: "เกาะเพื่อนคนเดียวที่รู้จักตลอดงาน", type: "herd" },
+      { text: "ยืนมุมไกลสุด กินหญ้าคนเดียว", type: "rare" },
+      { text: "ถามทุกคนว่ามีหญ้าเสิร์ฟไหม", type: "grass" },
+      { text: "บ่นว่าเพลงดังเกินไปตลอดงาน", type: "red" },
+      { text: "ร้องเพลงตามแบบผิดคีย์ มมมมมมม", type: "loud" },
+    ]
+  },
+  {
+    text: "ถ้าคุณมีเวลาว่าง 1 ชั่วโมง คุณทำอะไร?",
+    options: [
+      { text: "นอน (ไม่ต้องถาม)", type: "mud" },
+      { text: "วิ่งออกไปข้างนอกทันที ไม่รู้ไปไหน", type: "yolo" },
+      { text: "โทรหาเพื่อน ๆ ให้มาอยู่ด้วย", type: "herd" },
+      { text: "อยู่เงียบ ๆ คนเดียว ไม่บอกใคร", type: "rare" },
+      { text: "หาหญ้าดี ๆ กินแบบตั้งใจ", type: "grass" },
+      { text: "โพสต์ทวิตบ่นเรื่องต่าง ๆ", type: "red" },
+      { text: "มมมมมมมมมมมมมมมมมมมมมมมมม", type: "loud" },
+    ]
+  }
+];
+
+const results = {
+  mud: {
+    emoji: "🐃",
+    title: "ควายในตม",
+    subtitle: "The Swamp Buffalo",
+    desc: "คุณนอนแช่ตมได้ทั้งวันโดยไม่รู้สึกผิดแม้แต่นิดเดียว ชีวิตคือการหาจุดที่นิ่มที่สุดแล้วจมลงไปเรื่อย ๆ ใครโทรมาก็ตามใจ สายหายได้ถ้านอนสบาย เบอร์โทรติดต่อ: ไม่รับ 🌿",
+    traits: ["นอนเป็นอาชีพ", "ไม่รับสาย", "โคลนคือบ้าน", "happy ในแบบของตัวเอง"]
+  },
+  yolo: {
+    emoji: "🦬",
+    title: "อีควายยยยยย",
+    subtitle: "The YOLO Buffalo",
+    desc: "คุณวิ่งก่อน คิดทีหลัง เบรกไม่มีอยู่ในพจนานุกรม ทุกคนในฝูงรู้จักคุณในนาม 'นั่นแหละ ควายที่ทำอะไรก็ไม่รู้' บางทีชนกำแพง บางทีชนคน แต่จะว่าไปชีวิตก็สนุกดีนะ 💥",
+    traits: ["ลุยก่อนคิดทีหลัง", "พลังงานเหลือเฟือ", "ชนกำแพงเก่ง", "ไม่มีเบรก"]
+  },
+  herd: {
+    emoji: "🐄",
+    title: "ควายแล้วควายอีก",
+    subtitle: "The Forever-Herd Buffalo",
+    desc: "ฝูงไปไหนคุณไปด้วย ฝูงกินหญ้าคุณกินด้วย ฝูงหยุดคุณก็หยุด ไม่มีใครแน่ใจว่าคุณมีความคิดเป็นของตัวเองไหม แต่ช่างเถอะ อย่างน้อยก็ไม่เคยหลงคนเดียว 🐾",
+    traits: ["ตามฝูงเป็นชีวิตจิตใจ", "ห้ามแยกจากกลุ่ม", "อยู่กับคนเยอะ", "ไม่มีฝูงไม่ได้"]
+  },
+  rare: {
+    emoji: "🐂",
+    title: "ควายเผือก",
+    subtitle: "The Rare One",
+    desc: "คุณหายาก แตกต่าง และทุกคนจ้องมองเวลาเดินผ่าน แต่ส่วนใหญ่คุณก็ยืนอยู่มุมไกล ๆ ทุ่งโดยไม่สุงสิงกับใคร ควายเผือกมีอยู่น้อยมากในโลก แปลว่าพิเศษ หรือแค่แปลก ยังสรุปไม่ได้ 🤍",
+    traits: ["แตกต่างจากฝูง", "อยู่คนเดียวได้นาน", "ลึกลับ", "พิเศษหรือแปลก ไม่แน่ใจ"]
+  },
+  grass: {
+    emoji: "🌿",
+    title: "ควายเหมาหญ้า",
+    subtitle: "The Grass Connoisseur",
+    desc: "คุณคิดถึงหญ้าตลอดเวลา ตื่นมาก็หญ้า นอนก็ฝันถึงหญ้า เวลาคุยกับใครก็ถามว่ามีหญ้าไหม ชีวิตมีความหมายก็เพราะหญ้า ไม่มีหญ้าไม่ต้องคุย 🌾",
+    traits: ["หญ้าคือทุกอย่าง", "ถามเรื่องหญ้าก่อนเสมอ", "ไม่สนสิ่งอื่น", "ชีวิตเรียบง่ายมาก"]
+  },
+  red: {
+    emoji: "🔴",
+    title: "ควายแดง",
+    subtitle: "The Protest Buffalo",
+    desc: "คุณไม่พอใจระบบ ไม่พอใจนายควาญ ไม่พอใจหญ้าที่ได้รับ ทุกอย่างมันไม่แฟร์ คุณจะบ่นให้ทุกคนในฝูงฟังจนกว่าจะเปลี่ยนแปลง หรือจนกว่าจะไม่มีใครฟังแล้ว 📢",
+    traits: ["บ่นเก่งมาก", "ไม่พอใจระบบ", "มีความเห็นทุกเรื่อง", "พลังงานสูงแต่ใช้บ่น"]
+  },
+  loud: {
+    emoji: "📢",
+    title: "ควายยยยยย",
+    subtitle: "มมมมมมมมมมมม",
+    desc: "มมมมมมมมมม มมมมมมมมมมมมมมม มมมมมม มมมมมมมมมมมมมมมมมมมมมมมมมมมมมม มมมมมมมมมมมมมมมมมมมมมมมมมม มมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมม 🐃",
+    traits: ["มมมมมมมมมม", "มมมมมมมม", "มมมมมมมมมมมมมม", "มมมมมมมมมมมมมมมมมมมมมม"]
+  }
+};
+
+let currentQ = 0;
+let scores = { mud: 0, yolo: 0, herd: 0, rare: 0, grass: 0, red: 0, loud: 0 };
+let selectedAnswer = null;
+
+function startQuiz() {
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('questionNum').textContent = `ข้อที่ ${currentQ + 1}`;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('progressText').textContent = `${currentQ + 1} / ${questions.length}`;
+  document.getElementById('progressFill').style.width = `${((currentQ) / questions.length) * 100}%`;
+
+  selectedAnswer = null;
+  document.getElementById('btnNext').classList.remove('visible');
+
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt.text}`;
+    btn.onclick = () => selectOption(btn, opt.type);
+    grid.appendChild(btn);
+  });
+}
+
+function selectOption(btn, type) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedAnswer = type;
+  document.getElementById('btnNext').classList.add('visible');
+}
+
+function nextQuestion() {
+  if (!selectedAnswer) return;
+  scores[selectedAnswer]++;
+
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    const card = document.querySelector('.quiz-card');
+    card.classList.add('fade-out');
+    setTimeout(() => {
+      card.classList.remove('fade-out');
+      renderQuestion();
+      card.classList.add('fade-in');
+      setTimeout(() => card.classList.remove('fade-in'), 300);
+    }, 200);
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = results[winner];
+  document.getElementById('resultEmoji').textContent = r.emoji;
+  document.getElementById('resultTitle').textContent = r.title;
+  document.getElementById('resultSubtitle').textContent = r.subtitle;
+  document.getElementById('resultDesc').textContent = r.desc;
+
+  const traitsEl = document.getElementById('resultTraits');
+  traitsEl.innerHTML = r.traits.map(t => `<span class="trait-tag">${t}</span>`).join('');
+
+  showScreen('result');
+}
+
+function retryQuiz() {
+  currentQ = 0;
+  scores = { mud: 0, yolo: 0, herd: 0, rare: 0, grass: 0, red: 0, loud: 0 };
+  selectedAnswer = null;
+  showScreen('quiz');
+  renderQuestion();
+}
+</script>
+</body>
+</html>
